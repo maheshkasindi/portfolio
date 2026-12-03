@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261119g">
+    <link rel="stylesheet" href="styles.css?v=20261203h">
 </head>
 <body>
     <!-- Scroll Progress Indicator -->
@@ -103,26 +103,32 @@
         <div class="brands-track-wrap" aria-hidden="true">
             <div class="brands-track">
                 <div class="brands-set">
-                    <img src="brands/TravelPaymentSolutions.svg" alt="Travel Payment Solutions" loading="lazy">
-                    <img src="brands/VectraView.svg" alt="VectraView" loading="lazy">
-                    <img src="brands/Bench.avif" alt="Bench" loading="lazy">
-                    <img src="brands/Pentaskill.avif" alt="Pentaskill" loading="lazy">
-                    <img src="brands/Contour.avif" alt="Contour" loading="lazy">
-                    <img src="brands/Wheeler.avif" alt="Wheeler" loading="lazy">
-                    <img src="brands/Instabook.png" alt="Instabook" class="brand-invert" loading="lazy">
-                    <img src="brands/Bonding.png" alt="Bonding Solutions" loading="lazy">
-                    <img src="brands/Cappelendimyr.avif" alt="Cappelendimyr" class="brand-small" loading="lazy">
+                    <img src="brands/TravelPaymentSolutions.svg" alt="Travel Payment Solutions">
+                    <img src="brands/VectraView.svg" alt="VectraView">
+                    <img src="brands/Bench.avif" alt="Bench">
+                    <img src="brands/Pentaskill.avif" alt="Pentaskill">
+                    <img src="brands/Contour.avif" alt="Contour">
+                    <span class="brand-lockup"><img src="brands/CooperationEngine-mark.png" alt="">CooperationEngine</span>
+                    <span class="brand-lockup brand-lockup--dealnexa"><img src="brands/DealNexa-mark.png" alt="">DealNexa</span>
+                    <img src="brands/Wheeler.avif" alt="Wheeler">
+                    <img src="brands/Instabook.png" alt="Instabook" class="brand-invert">
+                    <img src="brands/Bonding.png" alt="Bonding Solutions">
+                    <img src="brands/Cappelendimyr.avif" alt="Cappelendimyr" class="brand-small">
+                    <img src="brands/Savd-logo.png" alt="Savd Technologies">
                 </div>
                 <div class="brands-set">
-                    <img src="brands/TravelPaymentSolutions.svg" alt="" loading="lazy">
-                    <img src="brands/VectraView.svg" alt="" loading="lazy">
-                    <img src="brands/Bench.avif" alt="" loading="lazy">
-                    <img src="brands/Pentaskill.avif" alt="" loading="lazy">
-                    <img src="brands/Contour.avif" alt="" loading="lazy">
-                    <img src="brands/Wheeler.avif" alt="" loading="lazy">
-                    <img src="brands/Instabook.png" alt="" class="brand-invert" loading="lazy">
-                    <img src="brands/Bonding.png" alt="" loading="lazy">
-                    <img src="brands/Cappelendimyr.avif" alt="" class="brand-small" loading="lazy">
+                    <img src="brands/TravelPaymentSolutions.svg" alt="">
+                    <img src="brands/VectraView.svg" alt="">
+                    <img src="brands/Bench.avif" alt="">
+                    <img src="brands/Pentaskill.avif" alt="">
+                    <img src="brands/Contour.avif" alt="">
+                    <span class="brand-lockup"><img src="brands/CooperationEngine-mark.png" alt="">CooperationEngine</span>
+                    <span class="brand-lockup brand-lockup--dealnexa"><img src="brands/DealNexa-mark.png" alt="">DealNexa</span>
+                    <img src="brands/Wheeler.avif" alt="">
+                    <img src="brands/Instabook.png" alt="" class="brand-invert">
+                    <img src="brands/Bonding.png" alt="">
+                    <img src="brands/Cappelendimyr.avif" alt="" class="brand-small">
+                    <img src="brands/Savd-logo.png" alt="">
                 </div>
             </div>
         </div>
@@ -213,128 +219,158 @@
             <div class="experience-timeline">
                 <div class="experience-item reveal">
                     <div class="timeline-marker"><span class="timeline-dot"></span></div>
-                    <div class="experience-content" data-spotlight>
-                        <div class="experience-header">
+                    <details class="experience-content" name="experience" data-spotlight open>
+                        <summary class="experience-header">
+                            <span class="company-logo"><img src="brands/TPS-mark.svg" alt="" loading="lazy"></span>
+                            <span class="experience-heading">
+                                <span class="experience-title">Full Stack AI Engineer · Founding Team</span>
+                                <span class="experience-company">Travel Payment Solutions LLC <span class="experience-location">· Bengaluru, Onsite · US based</span></span>
+                            </span>
                             <span class="date-badge current">Oct 2026 — Present</span>
-                            <h3 class="experience-title">Full Stack AI Engineer · Founding Team</h3>
-                            <p class="experience-company"><span class="company-logo"><img src="brands/TPS-mark.svg" alt="" loading="lazy"></span>Travel Payment Solutions LLC <span class="experience-location">· Bengaluru, Onsite · US based</span></p>
+                            <span class="experience-toggle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="experience-body">
+                            <ul class="experience-description">
+                                <li>Founding engineer on a small product team that spots business opportunities and turns them into AI-native products, owning each app end to end, from first commit to production</li>
+                                <li>Shipped <a href="https://www.menuready.ai" target="_blank" rel="noopener noreferrer">MenuReady.ai</a>, which turns a photo of a restaurant's menu or its website into a TV menu board designed by AI. Built menu extraction with Claude and OpenAI, Stripe subscriptions, and Supabase auth and storage</li>
+                                <li>Now building <a href="https://www.frontierfound.com" target="_blank" rel="noopener noreferrer">FrontierFound</a>, a real estate marketplace for Patagonia with an AI intelligence layer. It gathers scattered market data into structured listings and insights, runs AI-led agent onboarding interviews, and offers an MCP server so AI assistants can query listings</li>
+                                <li>Built agent and brokerage dashboards, automated market crawls and data imports, and AI screening of agent answers, using Next.js, Payload CMS, and Postgres on Vercel</li>
+                            </ul>
+                            <div class="experience-tags">
+                                <span class="tag">Next.js</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">Claude API</span>
+                                <span class="tag">AI SDK</span>
+                                <span class="tag">MCP</span>
+                                <span class="tag">Payload CMS</span>
+                                <span class="tag">Postgres</span>
+                                <span class="tag">Supabase</span>
+                                <span class="tag">Stripe</span>
+                                <span class="tag">Vercel</span>
+                            </div>
                         </div>
-                        <ul class="experience-description">
-                            <li>Founding engineer on a small product team that spots business opportunities and turns them into AI-native products, owning each app end to end, from first commit to production</li>
-                            <li>Shipped <a href="https://www.menuready.ai" target="_blank" rel="noopener noreferrer">MenuReady.ai</a>, which turns a photo of a restaurant's menu or its website into a TV menu board designed by AI. Built menu extraction with Claude and OpenAI, Stripe subscriptions, and Supabase auth and storage</li>
-                            <li>Now building <a href="https://www.frontierfound.com" target="_blank" rel="noopener noreferrer">FrontierFound</a>, a real estate marketplace for Patagonia with an AI intelligence layer. It gathers scattered market data into structured listings and insights, runs AI-led agent onboarding interviews, and offers an MCP server so AI assistants can query listings</li>
-                            <li>Built agent and brokerage dashboards, automated market crawls and data imports, and AI screening of agent answers, using Next.js, Payload CMS, and Postgres on Vercel</li>
-                        </ul>
-                        <div class="experience-tags">
-                            <span class="tag">Next.js</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Claude API</span>
-                            <span class="tag">AI SDK</span>
-                            <span class="tag">MCP</span>
-                            <span class="tag">Payload CMS</span>
-                            <span class="tag">Postgres</span>
-                            <span class="tag">Supabase</span>
-                            <span class="tag">Stripe</span>
-                            <span class="tag">Vercel</span>
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <div class="experience-item reveal">
                     <div class="timeline-marker"><span class="timeline-dot"></span></div>
-                    <div class="experience-content" data-spotlight>
-                        <div class="experience-header">
+                    <details class="experience-content" name="experience" data-spotlight>
+                        <summary class="experience-header">
+                            <span class="company-logo company-logo--light"><img src="brands/VectraView-mark.svg" alt="" loading="lazy"></span>
+                            <span class="experience-heading">
+                                <span class="experience-title">Senior Software Engineer, Growth and Platform</span>
+                                <span class="experience-company">VectraView <span class="experience-location">· Remote, US based · Promoted from Software Engineer, Oct 2026</span></span>
+                            </span>
                             <span class="date-badge">Feb 2026 — Nov 2026</span>
-                            <h3 class="experience-title">Senior Software Engineer, Growth and Platform</h3>
-                            <p class="experience-company"><span class="company-logo company-logo--light"><img src="brands/VectraView-mark.svg" alt="" loading="lazy"></span>VectraView <span class="experience-location">· Remote, US based · Promoted from Software Engineer, Oct 2026</span></p>
+                            <span class="experience-toggle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="experience-body">
+                            <ul class="experience-description">
+                                <li>Building an AI-powered GRC platform that unifies risk, compliance, and audit management in one place, with automation and expert-ready workflows</li>
+                                <li>Developed dashboards and reporting for enterprise-grade visibility — vendor risk scoring, risk-band visualizations, and clear audit-ready reporting for CISOs and security teams</li>
+                                <li>Contributed across the platform and advisor-facing tooling to reduce manual work and accelerate client assessments, supporting growth and scalability</li>
+                            </ul>
+                            <div class="experience-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Bubble</span>
+                                <span class="tag">AI/LLM</span>
+                                <span class="tag">n8n</span>
+                                <span class="tag">Notion</span>
+                                <span class="tag">REST API</span>
+                                <span class="tag">Dashboards</span>
+                            </div>
                         </div>
-                        <ul class="experience-description">
-                            <li>Building an AI-powered GRC platform that unifies risk, compliance, and audit management in one place, with automation and expert-ready workflows</li>
-                            <li>Developed dashboards and reporting for enterprise-grade visibility — vendor risk scoring, risk-band visualizations, and clear audit-ready reporting for CISOs and security teams</li>
-                            <li>Contributed across the platform and advisor-facing tooling to reduce manual work and accelerate client assessments, supporting growth and scalability</li>
-                        </ul>
-                        <div class="experience-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Bubble</span>
-                            <span class="tag">AI/LLM</span>
-                            <span class="tag">n8n</span>
-                            <span class="tag">Notion</span>
-                            <span class="tag">REST API</span>
-                            <span class="tag">Dashboards</span>
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <div class="experience-item reveal">
                     <div class="timeline-marker"><span class="timeline-dot"></span></div>
-                    <div class="experience-content" data-spotlight>
-                        <div class="experience-header">
+                    <details class="experience-content" name="experience" data-spotlight>
+                        <summary class="experience-header">
+                            <span class="company-logo company-logo--light"><img src="brands/Contour-mark.svg" alt="" loading="lazy"></span>
+                            <span class="experience-heading">
+                                <span class="experience-title">Full Stack Developer</span>
+                                <span class="experience-company">Contour <span class="experience-location">· Remote, US based</span></span>
+                            </span>
                             <span class="date-badge">May 2022 — Jan 2026</span>
-                            <h3 class="experience-title">Full Stack Developer (Contract)</h3>
-                            <p class="experience-company"><span class="company-logo company-logo--light"><img src="brands/Contour-mark.svg" alt="" loading="lazy"></span>Contour <span class="experience-location">· Remote, US based</span></p>
+                            <span class="experience-toggle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="experience-body">
+                            <ul class="experience-description">
+                                <li>Built internal tools for operations teams using React, Node.js, TypeScript, Bubble, WeWeb, and Supabase</li>
+                                <li>Worked on performance optimization — database queries, API calls, front-end rendering</li>
+                                <li>Set up CI/CD pipelines and handled deployments</li>
+                                <li>Used Claude Code and AI tools extensively for faster development and automation</li>
+                            </ul>
+                            <div class="experience-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Node.js</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">Bubble</span>
+                                <span class="tag">WeWeb</span>
+                                <span class="tag">REST API</span>
+                                <span class="tag">Supabase</span>
+                                <span class="tag">CI/CD</span>
+                                <span class="tag">Claude Code</span>
+                            </div>
                         </div>
-                        <ul class="experience-description">
-                            <li>Built internal tools for operations teams using React, Node.js, TypeScript, Bubble, WeWeb, and Supabase</li>
-                            <li>Worked on performance optimization — database queries, API calls, front-end rendering</li>
-                            <li>Set up CI/CD pipelines and handled deployments</li>
-                            <li>Used Claude Code and AI tools extensively for faster development and automation</li>
-                        </ul>
-                        <div class="experience-tags">
-                            <span class="tag">React</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Bubble</span>
-                            <span class="tag">WeWeb</span>
-                            <span class="tag">REST API</span>
-                            <span class="tag">Supabase</span>
-                            <span class="tag">CI/CD</span>
-                            <span class="tag">Claude Code</span>
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <div class="experience-item reveal">
                     <div class="timeline-marker"><span class="timeline-dot"></span></div>
-                    <div class="experience-content" data-spotlight>
-                        <div class="experience-header">
+                    <details class="experience-content" name="experience" data-spotlight>
+                        <summary class="experience-header">
+                            <span class="company-logo company-logo--tight"><img src="brands/Cappelendimyr-mark.png" alt="" loading="lazy"></span>
+                            <span class="experience-heading">
+                                <span class="experience-title">Bubble Developer (Freelance)</span>
+                                <span class="experience-company">Cappelendimyr <span class="experience-location">· Remote, Norway based</span></span>
+                            </span>
                             <span class="date-badge">Oct 2021 — Jul 2025</span>
-                            <h3 class="experience-title">Bubble Developer (Freelance)</h3>
-                            <p class="experience-company"><span class="company-logo company-logo--tight"><img src="brands/Cappelendimyr-mark.png" alt="" loading="lazy"></span>Cappelendimyr <span class="experience-location">· Remote, Norway based</span></p>
+                            <span class="experience-toggle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="experience-body">
+                            <ul class="experience-description">
+                                <li>Built inventory management system used internally for tracking and operations</li>
+                                <li>Integrated multiple third-party APIs for payments, notifications, and data sync</li>
+                                <li>Designed workflows in Bubble to automate business processes</li>
+                                <li>Handled testing and bug fixes to keep the system running smoothly</li>
+                            </ul>
+                            <div class="experience-tags">
+                                <span class="tag">Bubble</span>
+                                <span class="tag">API Integration</span>
+                                <span class="tag">CMS</span>
+                                <span class="tag">ERP</span>
+                                <span class="tag">Testing</span>
+                                <span class="tag">UI/UX</span>
+                            </div>
                         </div>
-                        <ul class="experience-description">
-                            <li>Built inventory management system used internally for tracking and operations</li>
-                            <li>Integrated multiple third-party APIs for payments, notifications, and data sync</li>
-                            <li>Designed workflows in Bubble to automate business processes</li>
-                            <li>Handled testing and bug fixes to keep the system running smoothly</li>
-                        </ul>
-                        <div class="experience-tags">
-                            <span class="tag">Bubble</span>
-                            <span class="tag">API Integration</span>
-                            <span class="tag">CMS</span>
-                            <span class="tag">ERP</span>
-                            <span class="tag">Testing</span>
-                            <span class="tag">UI/UX</span>
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <div class="experience-item reveal">
                     <div class="timeline-marker"><span class="timeline-dot"></span></div>
-                    <div class="experience-content" data-spotlight>
-                        <div class="experience-header">
+                    <details class="experience-content" name="experience" data-spotlight>
+                        <summary class="experience-header">
+                            <span class="company-logo company-logo--wordmark"><img src="brands/Savd-logo.png" alt="" loading="lazy"></span>
+                            <span class="experience-heading">
+                                <span class="experience-title">Bubble Developer (Contract)</span>
+                                <span class="experience-company">Savd Technologies <span class="experience-location">· Remote, Mexico based</span></span>
+                            </span>
                             <span class="date-badge">Jun 2021 — May 2022</span>
-                            <h3 class="experience-title">Bubble Developer (Contract)</h3>
-                            <p class="experience-company"><span class="company-logo company-logo--wordmark"><img src="brands/Savd-logo.png" alt="" loading="lazy"></span>Savd Technologies <span class="experience-location">· Remote, Mexico based</span></p>
+                            <span class="experience-toggle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="experience-body">
+                            <ul class="experience-description">
+                                <li>Built a food delivery app for reusable containers from scratch</li>
+                                <li>Handled everything — design, database, workflows, and integrations</li>
+                            </ul>
+                            <div class="experience-tags">
+                                <span class="tag">Bubble</span>
+                                <span class="tag">Food Delivery</span>
+                            </div>
                         </div>
-                        <ul class="experience-description">
-                            <li>Built a food delivery app for reusable containers from scratch</li>
-                            <li>Handled everything — design, database, workflows, and integrations</li>
-                        </ul>
-                        <div class="experience-tags">
-                            <span class="tag">Bubble</span>
-                            <span class="tag">Food Delivery</span>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </div>
         </div>
@@ -735,6 +771,6 @@
         </svg>
     </button>
 
-    <script src="script.js?v=20261119"></script>
+    <script src="script.js?v=20261203"></script>
 </body>
 </html>

@@ -447,7 +447,8 @@ h1, h2, h3, .logo, .btn, .stat-number, .date-badge {
 .brands-track {
     display: flex;
     width: max-content;
-    animation: marquee 28s linear infinite;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+    will-change: transform;
 }
 
 .brands-track-wrap:hover .brands-track {
@@ -478,6 +479,49 @@ h1, h2, h3, .logo, .btn, .stat-number, .date-badge {
     height: 1.1rem;
 }
 
+.brands-set .brand-lockup {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 2.5rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+    opacity: 0.85;
+    transition: var(--transition);
+}
+
+.brands-set .brand-lockup:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.brands-set .brand-lockup img {
+    height: 1.7rem;
+    margin: 0;
+    opacity: 1;
+}
+
+.brands-set .brand-lockup img:hover {
+    transform: none;
+}
+
+.brands-set .brand-lockup--dealnexa {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+}
+
+.brands-set .brand-lockup--dealnexa img {
+    height: 2.1rem;
+}
+
 .brands-set img.brand-invert {
     filter: invert(0.75);
 }
@@ -493,6 +537,14 @@ h1, h2, h3, .logo, .btn, .stat-number, .date-badge {
     }
     .brands-set img.brand-small {
         height: 0.9rem;
+    }
+    .brands-set .brand-lockup {
+        font-size: 1.05rem;
+        margin: 0 1.5rem;
+    }
+    .brands-set .brand-lockup img {
+        height: 1.35rem;
+        margin: 0;
     }
 }
 
@@ -732,7 +784,7 @@ section {
 
 .experience-item {
     position: relative;
-    margin-bottom: 2.5rem;
+    margin-bottom: 0.9rem;
 }
 
 .experience-item:last-child {
@@ -742,7 +794,7 @@ section {
 .timeline-marker {
     position: absolute;
     left: -2.5rem;
-    top: 2rem;
+    top: calc(1.15rem + 1.3rem - 9px);
 }
 
 .timeline-dot {
@@ -755,22 +807,101 @@ section {
     transition: var(--transition);
 }
 
-.experience-item:hover .timeline-dot {
+.experience-item:hover .timeline-dot,
+.experience-item:has(details[open]) .timeline-dot {
     background: var(--accent);
 }
 
 .experience-content {
-    padding: 1.9rem 2.1rem;
     border-radius: var(--radius);
     background: var(--surface);
     border: 1px solid var(--border);
     transition: var(--transition);
 }
 
-.experience-content:hover {
+.experience-content:hover,
+.experience-content[open] {
     border-color: var(--border-strong);
+}
+
+.experience-content[open] {
     box-shadow: var(--shadow-lg);
-    transform: translateX(6px);
+}
+
+.experience-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.4rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radius);
+}
+
+.experience-header::-webkit-details-marker {
+    display: none;
+}
+
+.experience-header:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.experience-heading {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.experience-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    position: relative;
+    transition: var(--transition);
+}
+
+.experience-toggle::before,
+.experience-toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 1.5px;
+    background: var(--text-muted);
+    transform: translate(-50%, -50%);
+    transition: var(--transition);
+}
+
+.experience-toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.experience-content[open] .experience-toggle {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.experience-content[open] .experience-toggle::before,
+.experience-content[open] .experience-toggle::after {
+    background: var(--accent);
+}
+
+.experience-content[open] .experience-toggle::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.experience-body {
+    padding: 0.25rem 1.4rem 1.5rem calc(1.4rem + 2.6rem + 1rem);
+    animation: experience-open 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes experience-open {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
 }
 
 .date-badge {
@@ -779,10 +910,10 @@ section {
     border-radius: 100px;
     border: 1px solid var(--border-strong);
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 500;
     letter-spacing: 0.04em;
-    margin-bottom: 0.9rem;
+    white-space: nowrap;
 }
 
 .date-badge.current {
@@ -792,32 +923,31 @@ section {
 }
 
 .experience-title {
-    font-size: 1.35rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
     font-weight: 600;
-    margin-bottom: 0.2rem;
+    line-height: 1.35;
 }
 
 .experience-company {
     color: var(--text-muted);
     font-weight: 500;
-    margin-bottom: 1.1rem;
+    font-size: 0.92rem;
 }
 
 .company-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-right: 0.6rem;
-    vertical-align: middle;
-    border-radius: 7px;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 10px;
     overflow: hidden;
     border: 1px solid var(--border);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
     position: relative;
-    top: -1px;
+    flex-shrink: 0;
 }
 
 .company-logo img {
@@ -837,7 +967,7 @@ section {
 }
 
 .company-logo--wordmark {
-    width: 3rem;
+    width: 2.6rem;
     background: #ffffff;
 }
 
@@ -1580,8 +1710,24 @@ html.js .reveal.fade-in {
         left: -2rem;
     }
 
-    .experience-content:hover {
-        transform: none;
+    .experience-header {
+        grid-template-columns: auto 1fr auto;
+        row-gap: 0.6rem;
+    }
+
+    .experience-header .date-badge {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .experience-toggle {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .experience-body {
+        padding-left: 1.4rem;
     }
 
     .form-row {
@@ -1624,8 +1770,12 @@ html.js .reveal.fade-in {
         display: none;
     }
 
-    .experience-content {
-        padding: 1.4rem 1.25rem;
+    .experience-header {
+        padding: 1rem 1.1rem;
+    }
+
+    .experience-body {
+        padding: 0.25rem 1.1rem 1.25rem;
     }
 
     .contact-form {

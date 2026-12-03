@@ -332,3 +332,43 @@ window.addEventListener('scroll', () => {
         link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
     });
 }, { passive: true });
+
+// ===== Logo marquee: keep the loop seamless =====
+// The track holds two identical sets and slides by exactly -50%, so each set
+// must be at least as wide as the viewport and both must measure the same.
+(function () {
+    const track = document.querySelector('.brands-track');
+    if (!track) return;
+    const sets = track.querySelectorAll('.brands-set');
+    if (sets.length !== 2) return;
+    const originals = [...sets[0].children].map(el => el.cloneNode(true));
+    const PX_PER_SECOND = 75;
+
+    function fit() {
+        // Repeat the logos inside each set until a set covers the viewport.
+        let guard = 0;
+        while (sets[0].getBoundingClientRect().width < window.innerWidth && guard++ < 6) {
+            sets.forEach(set => originals.forEach(el => {
+                const copy = el.cloneNode(true);
+                copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
+                if (copy.tagName === 'IMG') copy.alt = '';
+                set.appendChild(copy);
+            }));
+        }
+        const width = sets[0].getBoundingClientRect().width;
+        track.style.setProperty('--marquee-duration', `${width / PX_PER_SECOND}s`);
+    }
+
+    // Wait for every logo to load so widths are final before measuring.
+    const imgs = [...track.querySelectorAll('img')];
+    Promise.all(imgs.map(img => img.complete ? null : new Promise(r => {
+        img.addEventListener('load', r, { once: true });
+        img.addEventListener('error', r, { once: true });
+    }))).then(fit);
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(fit, 200);
+    });
+})();
